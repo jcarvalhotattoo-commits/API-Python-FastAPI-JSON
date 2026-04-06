@@ -1,0 +1,146 @@
+# Este projeto é uma API simples desenvolvida em Python utilizando o FastAPI,com operações completas de CRUD (Create, Read, Update, Delete).
+
+# O objetivo deste projeto é demonstrar, de forma simples e prática, como construir uma API REST utilizando FastAPI, incluindo:
+
+# Criação de rotas
+# Manipulação de dados
+# Tratamento de erros
+# Estrutura básica de um backend
+
+# O projeto é composto por um único arquivo Python contendo:
+
+# Inicialização da API
+# Um "banco de dados" fake (lista em memória)
+# Rotas para CRUD
+
+# 1. Importações
+# from fastapi import FastAPI, HTTPException
+# FastAPI: Classe principal para criar a API
+# HTTPException: Usada para retornar erros HTTP (ex: 404)
+
+# 2. Inicialização da API
+# app = FastAPI()
+# Cria a aplicação que será executada pelo servidor.
+
+# 3. Banco de Dados Fake
+# itens = []
+# Lista em memória
+# Simula um banco de dados
+# Obs: os dados são perdidos ao reiniciar a API
+
+# Rotas da API
+# GET /itens
+# @app.get("/itens")
+# def listar_itens():
+#    return itens
+
+# Função: Retorna todos os itens cadastrados.
+
+# GET /itens/{item_id}
+# @app.get("/itens/{item_id}")
+# Recebe um item_id como parâmetro
+# Valida se o item existe
+# Retorna o item correspondente
+# if item_id < 0 or item_id >= len(itens):
+#    raise HTTPException(status_code=404, detail="Item não encontrado")
+
+# POST /itens
+# @app.post("/itens")
+# def criar_item(nome: str):
+
+# Função: Cria um novo item.
+
+# item = {"id": len(itens), "nome": nome}
+# O ID é gerado automaticamente com base no tamanho da lista
+# O item é adicionado na lista
+
+# PUT /itens/{item_id}
+# @app.put("/itens/{item_id}")
+
+# Função: Atualiza um item existente.
+
+# itens[item_id]["nome"] = nome
+# Altera apenas o nome
+# Mantém o mesmo ID
+
+# DELETE /itens/{item_id}
+# @app.delete("/itens/{item_id}")
+
+# Função: Remove um item.
+
+# item_removido = itens.pop(item_id)
+# Remove o item da lista
+# Retorna uma mensagem + item removido
+
+# Como Executar o Projeto
+
+# 1. Instalar dependências
+# pip install fastapi uvicorn
+
+# 2. Rodar a API
+# uvicorn main:app --reload
+# main: nome do arquivo
+# app: instância da API
+# --reload: reinicia automaticamente ao salvar alterações
+
+# 3. Acessar no navegador
+# API: http://127.0.0.1:8000
+# Documentação automática:
+# http://127.0.0.1:8000/docs
+
+# Exemplos de Uso
+# Criar item (POST)
+# /itens?nome=Notebook
+# Buscar item (GET)
+# /itens/0
+# Atualizar item (PUT)
+# /itens/0?nome=Notebook Gamer
+# Deletar item (DELETE)
+# /itens/0
+
+# Aqui estão todos os comandos de terminal, para rodar esse projeto:
+
+# 1. Criar a pasta do projeto
+# mkdir api-fastapi
+# cd api-fastapi
+
+# 2. Criar ambiente virtual (venv)
+# python -m venv venv
+
+# 3. Ativar o ambiente virtual
+
+# No Windows (PowerShell):
+# venv\Scripts\Activate
+
+# Se der erro de permissão:
+# Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+# Depois rode novamente:
+
+# venv\Scripts\Activate
+
+# 4. Instalar dependências
+# pip install fastapi uvicorn
+
+# 5. Criar o arquivo da API
+
+# Crie um arquivo chamado:
+
+# main.py
+
+# E cole o código que você já tem.
+
+# 6. Rodar o servidor
+# uvicorn main:app --reload
+
+# 7. Acessar no navegador
+# API:
+# http://127.0.0.1:8000
+# Documentação interativa (Swagger):
+# http://127.0.0.1:8000/docs
+
+# 8. Parar o servidor
+
+# No terminal:
+
+# CTRL + C
